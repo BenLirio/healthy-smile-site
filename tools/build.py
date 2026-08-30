@@ -7,7 +7,6 @@ https://<user>.github.io/healthy-smile/ (staging) and at the domain root.
 """
 import html
 import pathlib
-import re
 import shutil
 import sys
 
@@ -21,12 +20,13 @@ PROD_BASE = "https://www.onahealthysmile.com"  # used only for sitemap.xml (go-l
 
 TEMPLATE = (SITE / "template.html").read_text()
 
-# The live homepage's "leave us a Google review" link, carried over verbatim.
-raw_home = (ROOT / "archive" / "index.html").read_text(errors="replace")
-m = re.search(r'https://www\.google\.com/search\?[^"\']*#lrd=[^"\']*', raw_home)
-if not m:
-    raise SystemExit("Google review link not found in archive/index.html")
-REVIEW_URL = html.escape(html.unescape(m.group(0)))
+# Google Business Profile links. The old WordPress site linked a 2400-char
+# search-results URL; these short forms target the same listing via its
+# place_id (verified to resolve to Healthy Smile, 2021 44th St SE — the
+# profile's ftid 0x8819b33bb23f06eb:0xabd27863ad69cc5a / cid 12381090695101402202).
+PLACE_ID = "ChIJ6wY_sjuzGYgRWsxprWN40qs"
+REVIEW_WRITE_URL = "https://search.google.com/local/writereview?placeid=" + PLACE_ID
+REVIEW_READ_URL = "https://search.google.com/local/reviews?placeid=" + PLACE_ID
 
 JSONLD_HOME = """<script type="application/ld+json">
 {
@@ -66,7 +66,8 @@ def render(path, title, desc, content, nav_key=None, jsonld=""):
     out = out.replace("{{desc}}", html.escape(desc))
     out = out.replace("{{jsonld}}", jsonld)
     out = out.replace("{{content}}", content)
-    out = out.replace("{{review-url}}", REVIEW_URL)
+    out = out.replace("{{review-url}}", REVIEW_WRITE_URL)
+    out = out.replace("{{reviews-url}}", REVIEW_READ_URL)
     for key in ("home", "new-patient", "family", "cosmetic", "hospital", "team"):
         out = out.replace("{{cur-%s}}" % key,
                           ' aria-current="page"' if key == nav_key else "")
