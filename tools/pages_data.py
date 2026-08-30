@@ -162,6 +162,7 @@ FAMILY_PAGES = {
     "potential-dangers": {
         "title": "Potential Dangers - Healthy Smile",
         "h1": "Potential Dangers",
+        "cta_topic": "your oral health",
         "desc": "Things to look out for: oral piercings and mouth jewelry, sugary snacks, and tobacco all carry real risks to your oral health. Learn more from Healthy Smile.",
         "sections": [
             ("h2", "Mouth Jewelry — are there dangers in an oral piercing procedure?"),
@@ -209,6 +210,7 @@ COSMETIC_PAGES = {
     "snap-on-smile": {
         "title": "Snap-On-Smile - Healthy Smile",
         "h1": "Snap-On-Smile",
+        "cta_topic": "Snap-On-Smile",
         "desc": "Snap-On-Smile is a thin, removable resin appliance that snaps over your teeth for an instantly improved smile. Available at Healthy Smile in Grand Rapids.",
         "sections": [
             ("h2", "What is Snap-On-Smile?"),

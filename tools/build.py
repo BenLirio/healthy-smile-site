@@ -49,7 +49,10 @@ JSONLD_HOME = """<script type="application/ld+json">
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "20:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "08:00", "closes": "16:00"}
-  ]
+  ],
+  "founder": {"@type": "Person", "name": "Dr. Suzzette Lirio Ona", "jobTitle": "General Dentist"},
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Healthy+Smile+2021+44th+St+SE+Suite+A+Grand+Rapids+MI+49508",
+  "sameAs": ["https://www.facebook.com/onahealthysmile/"]
 }
 </script>"""
 
@@ -64,7 +67,7 @@ def render(path, title, desc, content, nav_key=None, jsonld=""):
     out = out.replace("{{jsonld}}", jsonld)
     out = out.replace("{{content}}", content)
     out = out.replace("{{review-url}}", REVIEW_URL)
-    for key in ("home", "new-patient", "family", "cosmetic", "hospital"):
+    for key in ("home", "new-patient", "family", "cosmetic", "hospital", "team"):
         out = out.replace("{{cur-%s}}" % key,
                           ' aria-current="page"' if key == nav_key else "")
     out = out.replace("{{root}}", rel if rel else "./")
@@ -88,6 +91,17 @@ def service_body(section, slug, page, nav):
             parts.append("<ul>%s</ul>" % "".join("<li>%s</li>" % li for li in item[1]))
         elif kind == "img":
             parts.append('<img src="{{root}}%s" alt="%s" loading="lazy">' % (item[1], html.escape(item[2])))
+    parts.append(
+        '<div class="article-cta">'
+        "<h2>Questions about %s?</h2>"
+        '<p>We accept almost all insurance plans, and CareCredit payment plans are available &mdash; '
+        'see <a href="{{root}}new-patient/#insurance">insurance &amp; payment details</a>. '
+        "Call us or book online and we&rsquo;ll walk you through your options.</p>"
+        '<div class="hero-ctas">'
+        '<a class="btn btn-primary" href="https://app.nexhealth.com/appt/healthy-smile">Book an Appointment</a>'
+        '<a class="btn btn-outline" href="tel:+16162818338">Call (616) 281-8338</a>'
+        "</div></div>" % page.get("cta_topic", page["h1"].lower())
+    )
     parts.append("</article>")
 
     hub_label = "Family" if section == "family" else "Cosmetic"
@@ -124,8 +138,14 @@ def main():
 
     pages.append(render("", "Family & Cosmetic Dentistry - Healthy Smile - Grand Rapids",
                         site_desc, frag("home"), "home", JSONLD_HOME))
-    pages.append(render("new-patient/", "New Patient - Healthy Smile - Grand Rapids",
-                        site_desc, frag("new-patient"), "new-patient"))
+    pages.append(render("new-patient/", "Your First Visit - Healthy Smile - Grand Rapids",
+                        "What to expect at your first visit to Healthy Smile in Grand Rapids: "
+                        "a gentle exam, clear options, and how insurance and payment plans work.",
+                        frag("new-patient"), "new-patient"))
+    pages.append(render("team/", "Our Team - Healthy Smile - Grand Rapids",
+                        "Meet Dr. Suzzette Lirio Ona and the Healthy Smile team: hygienists, "
+                        "assistants and coordinators caring for Grand Rapids families.",
+                        frag("team"), "team"))
     pages.append(render("family/", "Family - Healthy Smile",
                         "Comprehensive, compassionate dental care for children, adolescents and "
                         "the whole family at Healthy Smile in Grand Rapids, Michigan.",
@@ -134,7 +154,7 @@ def main():
                         "Cosmetic Dentistry in Grand Rapids, Michigan. We work every day so that we can "
                         "give each other and the people we care for something to smile about!",
                         frag("cosmetic"), "cosmetic"))
-    pages.append(render("hospital/", "Hospital - Healthy Smile",
+    pages.append(render("hospital/", "Dental Emergency - Healthy Smile - Grand Rapids",
                         "Dental emergency? Healthy Smile reserves time for emergency appointments "
                         "Monday through Saturday. Call (616) 281-8338.",
                         frag("hospital"), "hospital"))
@@ -158,7 +178,8 @@ def main():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % urls)
 
     print("Built %d pages into docs/" % len(pages))
-    assert len(pages) == 25, "expected 25 pages, got %d" % len(pages)
+    # 25 preserved live URLs + the new /team/ page
+    assert len(pages) == 26, "expected 26 pages, got %d" % len(pages)
 
 
 if __name__ == "__main__":
