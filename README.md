@@ -29,9 +29,10 @@ visuals second. The system:
 - Accessibility: focus-visible states, 44px+ tap targets on tel/book links,
   `prefers-reduced-motion` guard, semantic headings, skip link.
 
-**TODO when available**: replace the generic "5-star reviews on Google" hero chip with
-the real rating + review count from the Google Business Profile (keep it truthful and
-current); real before/after photos need signed HIPAA marketing authorizations.
+The hero chip shows the real Google Business Profile rating (4.8, 290 reviews as of
+Aug 2026 — verified against the Maps listing); refresh it now and then so it stays
+truthful. **TODO when available**: real before/after photos need signed HIPAA
+marketing authorizations.
 
 ## Layout
 
