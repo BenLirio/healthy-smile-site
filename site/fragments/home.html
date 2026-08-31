@@ -9,7 +9,16 @@
       </div>
       <ul class="hero-proof">
         <li><a href="{{reviews-url}}"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5-star reviews on Google</a></li>
-        <li>Open 6 days a week</li>
+        <li class="hours-chip">
+          <button type="button" class="chip-toggle" aria-expanded="false" aria-controls="hours-pop">Open 6 days a week <span class="caret" aria-hidden="true">&#9662;</span></button>
+          <div class="hours-pop" id="hours-pop" hidden>
+            <table class="hours-table">
+              <tr data-days="1,2,3,4"><td>Monday &ndash; Thursday</td><td>8am &ndash; 8pm</td></tr>
+              <tr data-days="5,6"><td>Friday &amp; Saturday</td><td>8am &ndash; 4pm</td></tr>
+              <tr data-days="0"><td>Sunday</td><td>Closed</td></tr>
+            </table>
+          </div>
+        </li>
       </ul>
     </div>
     <div class="hero-media">
@@ -205,3 +214,21 @@
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var b = document.querySelector('.chip-toggle'), p = document.getElementById('hours-pop');
+  var today = String(new Date().getDay());
+  p.querySelectorAll('tr[data-days]').forEach(function (row) {
+    if (row.getAttribute('data-days').split(',').indexOf(today) > -1) row.classList.add('today');
+  });
+  function set(open) { p.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  b.addEventListener('click', function () { set(p.hidden); });
+  document.addEventListener('click', function (e) {
+    if (!p.hidden && !b.contains(e.target) && !p.contains(e.target)) set(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !p.hidden) { set(false); b.focus(); }
+  });
+})();
+</script>

@@ -188,7 +188,7 @@ p { margin: 0 0 1em; }
 /* ---------- Hero ---------- */
 .hero {
   background: linear-gradient(170deg, var(--tint) 55%, var(--tint-2));
-  overflow: hidden;
+  /* no overflow:hidden — the hours-chip popover extends past the section edge */
 }
 .hero-inner {
   display: grid; grid-template-columns: 1.02fr 0.98fr;
@@ -220,6 +220,27 @@ p { margin: 0 0 1em; }
 .hero-proof .stars { color: var(--star); letter-spacing: 0.05em; }
 .hero-proof a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
 .hero-proof a:hover { color: var(--magenta-dark); }
+
+/* Hours chip: click to drop down the full weekly hours */
+.hero-proof .hours-chip { position: relative; }
+.chip-toggle {
+  background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; font-weight: 600; color: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.chip-toggle:hover { color: var(--magenta-dark); }
+.chip-toggle .caret { font-size: 0.72em; color: var(--magenta-dark); transition: transform 0.18s var(--ease); }
+.chip-toggle[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.hours-pop {
+  position: absolute; left: 0; top: calc(100% + 10px); z-index: 40;
+  width: min(19rem, 86vw);
+  background: var(--ground); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-lift);
+  padding: 0.85rem 1.1rem;
+  font-weight: 400;
+}
+.hours-pop .hours-table { font-size: 0.93rem; }
+.hours-pop .today td { color: var(--magenta-dark); }
 @media (max-width: 840px) {
   .hero-inner { grid-template-columns: 1fr; padding-block: 2.1rem 2.4rem; gap: 1.6rem; }
   .hero-media img { aspect-ratio: 16 / 10; }
